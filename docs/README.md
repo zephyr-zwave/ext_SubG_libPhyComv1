@@ -83,8 +83,7 @@ The power on the channel, through the receive filter of the given modulation, is
 Place it in the `components` folder of a BabbleSim installation and run `make everything` there.
 It is tested with the tests of ext_SubG_phy_v1.
 
-BabbleSim builds the libraries of devices also for 32 bits. Compilers without `-m32`, like that of
-Linux on arm64, cannot; see the README of ext_SubG_phy_v1 for a way around it.
+The library is also built for 32 bits, which needs a gcc with `-m32` (`gcc-multilib`).
 
 ## Attribution
 
