@@ -13,8 +13,6 @@
 #define BITS 8
 /** Length of the start of frame delimiter (G.9959 Table 7-11). */
 #define SOF_BITS 8
-/** Length of the end of frame delimiter, which only R1 has (G.9959 clause 7.1.3.5). */
-#define EOF_BITS 8
 
 /** Preamble a receiver needs to synchronize once it is on the channel; a model choice. */
 #define MIN_PREAMBLE_BITS 16
@@ -55,7 +53,8 @@ void pSubG_zw_fill_tx(pSubG_tx_t *tx, bs_time_t start, pSubG_zw_rate_t rate, pSu
 
   memset(tx, 0, sizeof(*tx));
   tx->start_time = start;
-  tx->end_time = start + pSubG_zw_bits_to_us(rate, bits + (rate == PSUBG_ZW_R1 ? EOF_BITS : 0));
+  /* Without the end of frame delimiter of R1 in G.9959: chips do not send it, see 5004 */
+  tx->end_time = start + pSubG_zw_bits_to_us(rate, bits);
   tx->abort.abort_time = TIME_NEVER;
   tx->abort.recheck_time = TIME_NEVER;
   tx->phy_address = PSUBG_ZW_SOF;
