@@ -21,5 +21,7 @@
 #define PSUBG_MOD_ZWAVE_R2 0x11
 /** Z-Wave R3: GFSK, 100 kbit/s, NRZ (G.9959 Tables 7-2 and 7-4). */
 #define PSUBG_MOD_ZWAVE_R3 0x12
+/** Z-Wave Long Range LR1: DSSS O-QPSK, 100 kbit/s, 800 kchip/s (5009 clause 5.2). */
+#define PSUBG_MOD_ZWAVE_LR1 0x13
 
 #endif

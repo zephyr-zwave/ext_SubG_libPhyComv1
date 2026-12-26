@@ -12,7 +12,7 @@ It builds `libSubGPhyComv1.{a,so}` (and their 32 bit versions), with
 | `bs_pc_SubG_types.h` | Messages |
 | `bs_pc_SubG_modulations.h` | Modulations |
 | `bs_pc_SubG_utils.h` | Conversions of the power levels |
-| `bs_pc_SubG_zwave.h` | Z-Wave (ITU-T G.9959) frame timing and frame check sequence, so that all Z-Wave device models agree on them |
+| `bs_pc_SubG_zwave.h` | Z-Wave (ITU-T G.9959) and Z-Wave Long Range frame timing and frame check sequence, so that all Z-Wave device models agree on them |
 
 ## The components
 

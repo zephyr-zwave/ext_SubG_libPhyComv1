@@ -3,7 +3,7 @@
  */
 /**
  * @file
- * @brief Z-Wave (ITU-T G.9959) frame formats and timing on the sub-GHz phy.
+ * @brief Z-Wave (ITU-T G.9959) and Z-Wave Long Range (5009) frame formats and timing on the sub-GHz phy.
  *
  * What every Z-Wave device model must agree on with the others to be interoperable: how a frame
  * maps to a phy transmission, how a receiver looks for one, and the frame check sequence.
@@ -18,7 +18,7 @@
 extern "C" {
 #endif
 
-/** Data rates (G.9959 Table 7-2). */
+/** Data rates (G.9959 Table 7-2, and that of Long Range). */
 typedef enum {
   /** 9.6 kbit/s. */
   PSUBG_ZW_R1 = 0,
@@ -26,18 +26,25 @@ typedef enum {
   PSUBG_ZW_R2,
   /** 100 kbit/s. */
   PSUBG_ZW_R3,
+  /** 100 kbit/s of Long Range. */
+  PSUBG_ZW_LR1,
   /** How many there are. */
   PSUBG_ZW_N_RATES,
 } pSubG_zw_rate_t;
 
 /** Start of frame delimiter, used as sync word (G.9959 Table 7-11). */
 #define PSUBG_ZW_SOF 0xF0
+/** The one of Long Range (5009 clause 5.3). */
+#define PSUBG_ZW_SOF_LR 0x5E
 
 /** Offset of the R1 center frequency from the channel's, in Hz (G.9959 Table 7-4). */
 #define PSUBG_ZW_R1_FREQ_OFFSET 20000
 
-/** Biggest PSDU of all rates, in bytes, with FCS: that of R3 (G.9959 Table 7-27). */
-#define PSUBG_ZW_MAX_PSDU 170
+/**
+ * Biggest PSDU of all rates, in bytes, with FCS: that of LR1, whose header of 12 bytes and FCS go
+ * around up to 190 bytes (aMacLRMaxMSDUSize of 5009). That of R3 is 170 (G.9959 Table 7-27).
+ */
+#define PSUBG_ZW_MAX_PSDU 204
 
 /** Most bytes of FCS (G.9959 clauses 8.1.3.8 and 8.1.3.9). */
 #define PSUBG_ZW_MAX_FCS 2
@@ -45,11 +52,23 @@ typedef enum {
 /** @name Beam frames (G.9959 clause 8.1.3.10): tag, node ID and home ID hash, without FCS @{ */
 /** Length, in bytes, of those with home ID hash. */
 #define PSUBG_ZW_BEAM_SIZE 3
+/** Length, in bytes, of those of Long Range, which also have the transmit power (5009). */
+#define PSUBG_ZW_BEAM_SIZE_LR 4
 /** Length, in bytes, of those without. */
 #define PSUBG_ZW_BEAM_SIZE_NO_HASH 2
 /** First byte. */
 #define PSUBG_ZW_BEAM_TAG 0x55
 /** @} */
+
+/**
+ * @brief Length of a beam frame, with its home ID hash.
+ *
+ * @param rate Data rate.
+ * @return Bytes.
+ */
+static inline uint16_t pSubG_zw_beam_size(pSubG_zw_rate_t rate) {
+  return (rate == PSUBG_ZW_LR1) ? PSUBG_ZW_BEAM_SIZE_LR : PSUBG_ZW_BEAM_SIZE;
+}
 
 /** Shortest preamble of a singlecast frame, in bytes (G.9959 Table 7-10, configuration 2). */
 extern const uint16_t pSubG_zw_preamble_bytes[PSUBG_ZW_N_RATES];
@@ -127,11 +146,13 @@ int pSubG_zw_check_fcs(pSubG_zw_rate_t rate, const uint8_t *psdu, uint16_t size)
 /**
  * @brief Whether some received bytes are a beam frame (G.9959 clause 8.1.3.10).
  *
+ * @param rate Data rate.
  * @param packet The bytes.
  * @param size How many.
  */
-static inline bool pSubG_zw_is_beam(const uint8_t *packet, uint16_t size) {
-  return ((size == PSUBG_ZW_BEAM_SIZE) || (size == PSUBG_ZW_BEAM_SIZE_NO_HASH)) &&
+static inline bool pSubG_zw_is_beam(pSubG_zw_rate_t rate, const uint8_t *packet, uint16_t size) {
+  return ((size == pSubG_zw_beam_size(rate)) ||
+          ((rate != PSUBG_ZW_LR1) && (size == PSUBG_ZW_BEAM_SIZE_NO_HASH))) &&
          (packet[0] == PSUBG_ZW_BEAM_TAG);
 }
 
