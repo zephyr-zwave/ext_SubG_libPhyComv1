@@ -41,10 +41,10 @@ typedef enum {
 #define PSUBG_ZW_R1_FREQ_OFFSET 20000
 
 /**
- * Biggest PSDU of all rates, in bytes, with FCS: that of LR1, whose header of 12 bytes and FCS go
- * around up to 190 bytes (aMacLRMaxMSDUSize of 5009). That of R3 is 170 (G.9959 Table 7-27).
+ * Biggest PSDU of all rates, in bytes, with FCS: that of LR1 (aPhyMaxFrameSizeLR1, 5009 Table
+ * 5.27). That of R3 is 170 (G.9959 Table 7-27).
  */
-#define PSUBG_ZW_MAX_PSDU 204
+#define PSUBG_ZW_MAX_PSDU 190
 
 /** Most bytes of FCS (G.9959 clauses 8.1.3.8 and 8.1.3.9). */
 #define PSUBG_ZW_MAX_FCS 2
