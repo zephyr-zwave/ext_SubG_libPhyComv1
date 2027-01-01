@@ -1,7 +1,7 @@
 # ext_SubG_libPhyComv1
 
 Communication library between the devices and the physical layer simulation
-[ext_SubG_phy_v1](https://github.com/Yagoor/ext_SubG_phy_v1), on top of BabbleSim's libPhyComv1.
+[ext_SubG_phy_v1](https://github.com/zephyr-zwave/ext_SubG_phy_v1), on top of BabbleSim's libPhyComv1.
 It is to the sub-GHz phy what `ext_2G4_libPhyComv1` is to the 2.4 GHz one.
 
 It builds `libSubGPhyComv1.{a,so}` (and their 32 bit versions), with
